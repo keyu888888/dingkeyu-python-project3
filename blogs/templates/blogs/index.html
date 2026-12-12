@@ -1,0 +1,48 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+
+{% block content %}
+  <header class="hero">
+    <div class="hero-content">
+      <h1>博客随笔</h1>
+      <div class="hero-actions">
+        <a class="button button-light" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
+        {% if user.is_authenticated %}
+          <a class="hero-link" href="{% url 'blogs:new_post' %}">写文章 <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <a class="hero-link" href="{% url 'blogs:new_post' %}">登录后写文章 <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    </div>
+    <img class="hero-image" src="{% static 'blogs/notebook-cover.webp' %}" width="1536" height="1024" alt="">
+  </header>
+
+  <section class="articles" id="articles" aria-labelledby="articles-title">
+    <header class="section-heading">
+      <h2 id="articles-title">全部文章</h2>
+      {% if posts %}<p>按发布时间 · 由早到晚</p>{% endif %}
+    </header>
+    <div class="post-list">
+      {% for post in posts %}
+        <article class="post">
+          <time class="post-date" datetime="{{ post.date_added|date:'c' }}">
+            <span>{{ post.date_added|date:'n月j日' }}</span>
+            <small>{{ post.date_added|date:'Y年 · H:i' }}</small>
+          </time>
+          <div class="post-content">
+            <header class="post-header">
+              <span class="post-author">{{ post.owner.get_username }}</span>
+              {% if user == post.owner %}
+                <a class="edit-link" href="{% url 'blogs:edit_post' post.pk %}">编辑<span class="screen-reader-only">「{{ post.title }}」</span></a>
+              {% endif %}
+            </header>
+            <h3>{{ post.title }}</h3>
+            <div class="post-text">{{ post.text }}</div>
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty-state">还没有文章。</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock content %}

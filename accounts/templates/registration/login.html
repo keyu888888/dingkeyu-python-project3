@@ -1,0 +1,17 @@
+{% extends 'blogs/form_page.html' %}
+
+{% block title %}登录 · Blog{% endblock title %}
+{% block heading %}登录{% endblock heading %}
+{% block form_class %}form-card-account{% endblock form_class %}
+
+{% block page_form %}
+  <form class="page-form" action="{% url 'accounts:login' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="form-actions">
+      <button class="button" type="submit">登录</button>
+      <a href="{% url 'accounts:register' %}">注册账号</a>
+    </div>
+  </form>
+{% endblock page_form %}

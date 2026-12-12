@@ -1,0 +1,27 @@
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 本地 Python 环境
+ll_env/
+.venv/
+venv/
+
+# 本地数据库和临时 SQLite 文件
+*.sqlite3
+*.sqlite3-*
+
+# 本机配置与凭证
+.env
+.env.*
+*.key
+*.pem
+
+# 本机开发工具及临时输出
+.idea/
+.vscode/
+*.log
+staticfiles/

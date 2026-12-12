@@ -1,0 +1,15 @@
+{% extends 'blogs/form_page.html' %}
+
+{% block title %}写文章 · Blog{% endblock title %}
+{% block heading %}写文章{% endblock heading %}
+
+{% block page_form %}
+  <form class="page-form" action="{% url 'blogs:new_post' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="form-actions">
+      <button class="button" type="submit">发布文章</button>
+      <a href="{% url 'blogs:index' %}">取消</a>
+    </div>
+  </form>
+{% endblock page_form %}

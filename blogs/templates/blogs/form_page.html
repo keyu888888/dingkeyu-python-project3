@@ -1,0 +1,10 @@
+{% extends 'blogs/base.html' %}
+
+{% block content %}
+  <section class="form-card {% block form_class %}{% endblock form_class %}" aria-labelledby="form-title">
+    <header class="form-heading">
+      <h1 id="form-title">{% block heading %}{% endblock heading %}</h1>
+    </header>
+    {% block page_form %}{% endblock page_form %}
+  </section>
+{% endblock content %}

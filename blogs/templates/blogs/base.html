@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Blog{% endblock title %}</title>
+  <link rel="stylesheet" href="{% static 'blogs/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="主导航">
+      <a class="brand" href="{% url 'blogs:index' %}" aria-label="Blog 首页">Blog</a>
+      <div class="account-links">
+        {% if user.is_authenticated %}
+          <span class="username">{{ user.get_username }}</span>
+          <a class="nav-link" href="{% url 'blogs:new_post' %}">写文章</a>
+          <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button class="nav-link text-button" type="submit">退出登录</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{% url 'accounts:login' %}">登录</a>
+          <a class="button button-small" href="{% url 'accounts:register' %}">注册</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main class="container page">
+    {% block content %}{% endblock content %}
+  </main>
+</body>
+</html>

@@ -27,10 +27,11 @@ Python 程序设计课程练习 19-1 Blog 和 19-5 Protected Blog。首页展示
 
 ## 从干净仓库运行
 
-在 Windows PowerShell 中进入含 `manage.py` 的仓库根目录，再执行下列命令。执行 `createsuperuser` 时按提示为自己的本地账号设置用户名和密码。
+在 Windows PowerShell 中进入含 `manage.py` 的仓库根目录。先确认 `python --version` 指向 Python 3.14，再执行下列命令。执行 `createsuperuser` 时按提示为自己的本地账号设置用户名和密码。
 
 ```powershell
-py -3.14 -m venv .venv
+python --version
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py createsuperuser

@@ -6,6 +6,7 @@ from .models import BlogPost
 
 
 def index(request):
+    # 所有作者的文章都公开。发布时间相同时按主键保持顺序稳定。
     posts = BlogPost.objects.select_related('owner').order_by('date_added', 'pk')
     return render(request, 'blogs/index.html', {'posts': posts})
 
@@ -27,6 +28,7 @@ def new_post(request):
 
 @login_required
 def edit_post(request, post_id):
+    # 预填和提交表单都先检查归属，避免直接访问地址绕过页面限制。
     post = get_object_or_404(BlogPost, pk=post_id, owner=request.user)
 
     if request.method == 'POST':

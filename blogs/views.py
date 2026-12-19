@@ -16,6 +16,7 @@ def new_post(request):
     if request.method == 'POST':
         form = BlogPostForm(request.POST)
         if form.is_valid():
+            # 先补上当前登录用户，再将完整文章写入数据库。
             post = form.save(commit=False)
             post.owner = request.user
             post.save()
@@ -32,6 +33,7 @@ def edit_post(request, post_id):
     post = get_object_or_404(BlogPost, pk=post_id, owner=request.user)
 
     if request.method == 'POST':
+        # 绑定已经核对过作者的记录，保存时更新原文章。
         form = BlogPostForm(request.POST, instance=post)
         if form.is_valid():
             form.save()
